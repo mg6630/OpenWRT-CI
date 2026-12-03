@@ -30,6 +30,13 @@ echo "CONFIG_LUCI_LANG_zh_Hans=y" >> ./.config
 echo "CONFIG_PACKAGE_luci-theme-$WRT_THEME=y" >> ./.config
 echo "CONFIG_PACKAGE_luci-app-$WRT_THEME=y" >> ./.config
 echo "CONFIG_PACKAGE_luci-app-$WRT_THEME-config=y" >> ./.config
+# MaoFan 主题依赖与仪表盘组件
+if [ "$WRT_THEME" = "maofan" ]; then
+	echo "CONFIG_PACKAGE_maofan-data=y" >> ./.config
+	echo "CONFIG_PACKAGE_nlbwmon=y" >> ./.config
+	# maofan 无独立 config 插件，移除通用逻辑生成的无效项
+	sed -i "/CONFIG_PACKAGE_luci-app-maofan-config=y/d" ./.config
+fi
 
 #引入私有扩展配置
 if [ -f "$GITHUB_WORKSPACE/Config/PRIVATE.txt" ]; then
